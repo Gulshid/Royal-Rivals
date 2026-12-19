@@ -1,0 +1,5 @@
+import 'package:flutter/material.dart';
+import '../core/theme.dart';
+class Art extends StatelessWidget {const Art(this.name,{super.key,this.height=120});final String name;final double height;@override Widget build(BuildContext context)=>ClipRRect(borderRadius:BorderRadius.circular(12),child:Image.asset('assets/art/$name.png',height:height,width:double.infinity,fit:BoxFit.cover));}
+class Stat extends StatelessWidget {const Stat(this.label,this.value,this.icon,{super.key});final String label,value;final IconData icon;@override Widget build(BuildContext context)=>Card(child:Padding(padding:const EdgeInsets.all(12),child:Row(children:[Icon(icon,color:gold),const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(fontSize:11)),FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,child:Text(value,style:const TextStyle(fontSize:19,fontWeight:FontWeight.bold,color:Colors.white)))]))])));}
+void notice(BuildContext context,String message)=>ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(message),duration:const Duration(seconds:2)));
